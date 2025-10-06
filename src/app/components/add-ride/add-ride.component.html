@@ -1,0 +1,55 @@
+<div class="card">
+  <h2>Add New Ride</h2>
+  <form [formGroup]="rideForm" (ngSubmit)="submit()">
+    <div class="form-row">
+      <label
+        >Name <span class="required">*</span>
+        <input formControlName="ownerName" />
+      </label>
+      <label
+        >Employee ID <span class="required">*</span>
+        <input formControlName="ownerEmployeeId" />
+      </label>
+    </div>
+
+    <div class="form-row">
+      <label
+        >Vehicle Type
+        <select formControlName="vehicleType">
+          <option value="Car">Car</option>
+          <option value="Bike">Bike</option>
+        </select>
+      </label>
+      <label
+        >Vehicle Number <span class="required">*</span>
+        <input formControlName="vehicleNo" />
+      </label>
+    </div>
+
+    <div class="form-row">
+      <label
+        >Vacant Seats <span class="required">*</span>
+        <input type="number" formControlName="vacantSeats" />
+      </label>
+      <label
+        >Time <span class="required">*</span>
+        <input type="datetime-local" formControlName="time" />
+      </label>
+    </div>
+
+    <div class="form-row">
+      <label
+        >Pickup Point <span class="required">*</span>
+        <input formControlName="pickupPoint" />
+      </label>
+      <label
+        >Destination <span class="required">*</span>
+        <input formControlName="destination" />
+      </label>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Add Ride</button>
+  </form>
+
+  <p class="message">{{ message }}</p>
+</div>

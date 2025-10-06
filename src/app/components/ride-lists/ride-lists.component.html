@@ -1,0 +1,38 @@
+<div class="card">
+  <h2>Available Rides</h2>
+  <div class="filters">
+    <label
+      >Filter by Vehicle:
+      <select [(ngModel)]="filterType">
+        <option value="">All</option>
+        <option value="Car">Car</option>
+        <option value="Bike">Bike</option>
+      </select>
+    </label>
+
+    <label
+      >Enter Your Employee ID:
+      <input [(ngModel)]="empId" placeholder="e.g. E123" />
+    </label>
+  </div>
+
+  <div *ngIf="filteredRides.length; else noRides">
+    <div *ngFor="let ride of filteredRides" class="rideline">
+      <div class="ridedetails">
+        <strong>{{ ride.vehicleType }}</strong> - {{ ride.pickupPoint }} →
+        {{ ride.destination }}
+        <div class="meta">
+          Owner: {{ ride.ownerName }} ({{ ride.ownerEmployeeId }}) | Seats:
+          {{ ride.vacantSeats }} | Time: {{ ride.time | date : "short" }}
+        </div>
+      </div>
+      <button class="btn btn-primary" (click)="book(ride.id)">Book</button>
+    </div>
+  </div>
+
+  <ng-template #noRides>
+    <p class="empty">No rides available</p>
+  </ng-template>
+
+  <p>{{ message }}</p>
+</div>
